@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(90deg, #00dbde 0%, #fc00ff 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #b0b0b0;
+            font-size: 1.1rem;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .selection-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+        }
+        
+        .selection-title {
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .btn-select {
+            background: linear-gradient(135deg, #00b4db 0%, #0083b0 100%);
+            border: none;
+            border-radius: 10px;
+            padding: 25px 40px;
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 280px;
+            height: 200px;
+            box-shadow: 0 5px 15px rgba(0, 180, 219, 0.4);
+        }
+        
+        .btn-select:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 180, 219, 0.6);
+        }
+        
+        .btn-select i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .btn-admin {
+            background: linear-gradient(135deg, #f46b45 0%, #eea849 100%);
+            box-shadow: 0 5px 15px rgba(244, 107, 69, 0.4);
+        }
+        
+        .btn-admin:hover {
+            box-shadow: 0 10px 20px rgba(244, 107, 69, 0.6);
+        }
+        
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            text-align: center;
+            color: #00dbde;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #d0d0d0;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #00dbde;
+            box-shadow: 0 0 0 2px rgba(0, 219, 222, 0.2);
+        }
+        
+        .gb-options {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .gb-option {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .gb-option:hover {
+            background: rgba(0, 219, 222, 0.2);
+        }
+        
+        .gb-option.selected {
+            background: rgba(0, 219, 222, 0.3);
+            border-color: #00dbde;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(90deg, #00dbde 0%, #fc00ff 100%);
+            border: none;
+            border-radius: 8px;
+            padding: 16px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(0, 219, 222, 0.4);
+        }
+        
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .back-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+            display: none;
+        }
+        
+        .success {
+            background: rgba(46, 204, 113, 0.2);
+            border: 1px solid #2ecc71;
+            color: #2ecc71;
+        }
+        
+        .error {
+            background: rgba(231, 76, 60, 0.2);
+            border: 1px solid #e74c3c;
+            color: #e74c3c;
+        }
+        
+        .info {
+            background: rgba(52, 152, 219, 0.2);
+            border: 1px solid #3498db;
+            color: #3498db;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .server-info {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            border-left: 4px solid #00dbde;
+        }
+        
+        .server-info h4 {
+            color: #00dbde;
+            margin-bottom: 10px;
+        }
+        
+        .server-info p {
+            margin: 5px 0;
+            font-size: 0.9rem;
+            color: #d0d0d0;
+        }
+        
+        @media (max-width: 768px) {
+            .btn-group {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .gb-options {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .btn-select {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .gb-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Panel Management System</h1>
+            <p>Auto-create panel dan admin untuk Pterodactyl</p>
+            <p><small>Location ID: 15 | Egg ID: 10</small></p>
+        </div>
+        
+        <!-- Pilihan Awal -->
+        <div id="selectionScreen" class="card selection-container">
+            <h2 class="selection-title">Apa yang ingin Anda lakukan?</h2>
+            <div class="btn-group">
+                <button class="btn-select" onclick="showPanelForm()">
+                    <i class="fas fa-server"></i>
+                    <span>Buat Panel Baru</span>
+                    <small>1-10 GB</small>
+                </button>
+                <button class="btn-select btn-admin" onclick="showAdminForm()">
+                    <i class="fas fa-user-shield"></i>
+                    <span>Buat Admin Panel</span>
+                    <small>Akses Pterodactyl</small>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Form Panel -->
+        <div id="panelForm" class="card form-container hidden">
+            <button class="back-btn" onclick="showSelection()">
+                <i class="fas fa-arrow-left"></i> Kembali
+            </button>
+            <h2 class="form-title">Buat Panel Baru</h2>
+            <div class="form-group">
+                <label class="form-label" for="panelName">Nama Lengkap</label>
+                <input type="text" id="panelName" class="form-input" placeholder="Masukkan nama Anda">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="panelTelegram">ID Telegram</label>
+                <input type="text" id="panelTelegram" class="form-input" placeholder="Contoh: @username atau 123456789">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Pilih Kapasitas Panel (GB)</label>
+                <div class="gb-options" id="gbOptions">
+                    <!-- GB options akan diisi oleh JavaScript -->
+                </div>
+            </div>
+            <button class="submit-btn" onclick="createPanel()" id="createPanelBtn">
+                <span id="btnText">Buat Panel Sekarang</span>
+                <div id="btnLoader" class="loading hidden"></div>
+            </button>
+            <div id="panelMessage" class="message"></div>
+            <div id="serverDetails" class="server-info hidden">
+                <h4>Detail Server</h4>
+                <p id="serverName"></p>
+                <p id="serverMemory"></p>
+                <p id="serverUsername"></p>
+                <p id="serverPassword"></p>
+            </div>
+        </div>
+        
+        <!-- Form Admin -->
+        <div id="adminForm" class="card form-container hidden">
+            <button class="back-btn" onclick="showSelection()">
+                <i class="fas fa-arrow-left"></i> Kembali
+            </button>
+            <h2 class="form-title">Buat Admin Panel</h2>
+            <div class="form-group">
+                <label class="form-label" for="adminName">Nama Admin</label>
+                <input type="text" id="adminName" class="form-input" placeholder="Masukkan nama admin">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="adminTelegram">ID Telegram</label>
+                <input type="text" id="adminTelegram" class="form-input" placeholder="Contoh: @username atau 123456789">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="adminUsername">Username Admin</label>
+                <input type="text" id="adminUsername" class="form-input" placeholder="Username untuk login Pterodactyl">
+            </div>
+            <button class="submit-btn" onclick="createAdmin()" id="createAdminBtn">
+                <span id="adminBtnText">Buat Admin Sekarang</span>
+                <div id="adminBtnLoader" class="loading hidden"></div>
+            </button>
+            <div id="adminMessage" class="message"></div>
+            <div id="adminDetails" class="server-info hidden">
+                <h4>Detail Admin</h4>
+                <p id="adminFullName"></p>
+                <p id="adminUserEmail"></p>
+                <p id="adminUserPassword"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Konfigurasi - GANTI dengan backend URL Anda
+        const CONFIG = {
+            BACKEND_URL: 'http://localhost:3000', // Ganti dengan URL backend Anda
+            DEFAULT_PASSWORD: 'zand_panel',
+            DEFAULT_EMAIL_SUFFIX: '@king.admin',
+            DOMAIN: 'https://dikaxcimol.privat.cfxcloud.com/'
+        };
+        
+        // Data untuk menyimpan pilihan GB
+        let selectedGB = 0;
+        
+        // Inisialisasi halaman
+        document.addEventListener('DOMContentLoaded', function() {
+            initGBOptions();
+        });
+        
+        // Inisialisasi pilihan GB
+        function initGBOptions() {
+            const gbOptionsContainer = document.getElementById('gbOptions');
+            gbOptionsContainer.innerHTML = '';
+            
+            for (let i = 1; i <= 10; i++) {
+                const option = document.createElement('div');
+                option.className = 'gb-option';
+                option.textContent = `${i} GB`;
+                option.dataset.gb = i;
+                
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('.gb-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    this.classList.add('selected');
+                    selectedGB = i;
+                });
+                
+                gbOptionsContainer.appendChild(option);
+            }
+        }
+        
+        // Fungsi untuk menampilkan pilihan awal
+        function showSelection() {
+            document.getElementById('selectionScreen').classList.remove('hidden');
+            document.getElementById('panelForm').classList.add('hidden');
+            document.getElementById('adminForm').classList.add('hidden');
+            resetForms();
+        }
+        
+        // Fungsi untuk menampilkan form panel
+        function showPanelForm() {
+            document.getElementById('selectionScreen').classList.add('hidden');
+            document.getElementById('panelForm').classList.remove('hidden');
+            document.getElementById('adminForm').classList.add('hidden');
+        }
+        
+        // Fungsi untuk menampilkan form admin
+        function showAdminForm() {
+            document.getElementById('selectionScreen').classList.add('hidden');
+            document.getElementById('panelForm').classList.add('hidden');
+            document.getElementById('adminForm').classList.remove('hidden');
+        }
+        
+        // Reset semua form
+        function resetForms() {
+            document.getElementById('panelName').value = '';
+            document.getElementById('panelTelegram').value = '';
+            document.getElementById('adminName').value = '';
+            document.getElementById('adminTelegram').value = '';
+            document.getElementById('adminUsername').value = '';
+            
+            selectedGB = 0;
+            document.querySelectorAll('.gb-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            hideAllMessages();
+            document.getElementById('serverDetails').classList.add('hidden');
+            document.getElementById('adminDetails').classList.add('hidden');
+        }
+        
+        // Sembunyikan semua pesan
+        function hideAllMessages() {
+            document.getElementById('panelMessage').style.display = 'none';
+            document.getElementById('adminMessage').style.display = 'none';
+        }
+        
+        // Tampilkan pesan
+        function showMessage(elementId, message, type) {
+            const messageElement = document.getElementById(elementId);
+            messageElement.textContent = message;
+            messageElement.className = `message ${type}`;
+            messageElement.style.display = 'block';
+            messageElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        
+        // Format ID Telegram
+        function formatTelegramId(telegramId) {
+            return telegramId.replace(/^@/, '').toString();
+        }
+        
+        // Validasi form panel
+        function validatePanelForm() {
+            const name = document.getElementById('panelName').value.trim();
+            const telegramId = document.getElementById('panelTelegram').value.trim();
+            
+            if (!name) {
+                showMessage('panelMessage', 'Nama lengkap harus diisi', 'error');
+                return false;
+            }
+            
+            if (!telegramId) {
+                showMessage('panelMessage', 'ID Telegram harus diisi', 'error');
+                return false;
+            }
+            
+            if (selectedGB === 0) {
+                showMessage('panelMessage', 'Pilih kapasitas panel (GB)', 'error');
+                return false;
+            }
+            
+            return true;
+        }
+        
+        // Validasi form admin
+        function validateAdminForm() {
+            const name = document.getElementById('adminName').value.trim();
+            const telegramId = document.getElementById('adminTelegram').value.trim();
+            const username = document.getElementById('adminUsername').value.trim();
+            
+            if (!name) {
+                showMessage('adminMessage', 'Nama admin harus diisi', 'error');
+                return false;
+            }
+            
+            if (!telegramId) {
+                showMessage('adminMessage', 'ID Telegram harus diisi', 'error');
+                return false;
+            }
+            
+            if (!username) {
+                showMessage('adminMessage', 'Username admin harus diisi', 'error');
+                return false;
+            }
+            
+            return true;
+        }
+        
+        // Buat email dengan suffix @king.admin
+        function createEmail(username) {
+            const cleanUsername = username.toLowerCase().replace(/\s+/g, '_').replace(/[^a-z0-9_]/g, '');
+            return cleanUsername + CONFIG.DEFAULT_EMAIL_SUFFIX;
+        }
+        
+        // Generate username untuk panel
+        function generatePanelUsername(name, telegramId) {
+            const cleanName = name.toLowerCase().replace(/\s+/g, '_').replace(/[^a-z0-9_]/g, '');
+            const cleanTelegram = telegramId.replace(/[^0-9]/g, '').slice(-4);
+            return `panel_${cleanName}_${cleanTelegram}`;
+        }
+        
+        // Buat panel baru dengan backend
+        async function createPanel() {
+            if (!validatePanelForm()) return;
+            
+            const name = document.getElementById('panelName').value.trim();
+            const telegramId = formatTelegramId(document.getElementById('panelTelegram').value.trim());
+            const gb = selectedGB;
+            
+            // Tampilkan loading
+            const btn = document.getElementById('createPanelBtn');
+            const btnText = document.getElementById('btnText');
+            const btnLoader = document.getElementById('btnLoader');
+            
+            btn.disabled = true;
+            btnText.textContent = 'Membuat panel...';
+            btnLoader.classList.remove('hidden');
+            hideAllMessages();
+            document.getElementById('serverDetails'
